@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Sistema de Biblioteca{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Sistema de Gestión de Biblioteca</h1>
+            <p class="lead">Gestiona libros, autores, usuarios y préstamos de manera eficiente.</p>
+            <hr class="my-4">
+            <p>Utiliza el menú de navegación para acceder a las diferentes funcionalidades del sistema.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-user-edit fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Autores</h5>
+                <p class="card-text">Gestiona el catálogo de autores</p>
+                <a href="{{ url_for('autores.lista_autores') }}" class="btn btn-primary">Ir a Autores</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-book fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Libros</h5>
+                <p class="card-text">Administra el inventario de libros</p>
+                <a href="{{ url_for('libros.lista_libros') }}" class="btn btn-success">Ir a Libros</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Usuarios</h5>
+                <p class="card-text">Gestiona los usuarios registrados</p>
+                <a href="{{ url_for('usuarios.lista_usuarios') }}" class="btn btn-info">Ir a Usuarios</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-exchange-alt fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">Préstamos</h5>
+                <p class="card-text">Controla los préstamos activos</p>
+                <a href="{{ url_for('prestamos.lista_prestamos') }}" class="btn btn-warning">Ir a Préstamos</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4><i class="fas fa-chart-bar"></i> Reportes y Estadísticas</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card border-primary">
+                            <div class="card-body text-center">
+                                <i class="fas fa-trophy fa-2x text-primary mb-2"></i>
+                                <h6 class="card-title">Autor con Más Libros</h6>
+                                <p class="card-text">Encuentra el autor más prolífico de la biblioteca</p>
+                                <a href="{{ url_for('prestamos.reportes') }}" class="btn btn-sm btn-outline-primary">Ver Reporte</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-warning">
+                            <div class="card-body text-center">
+                                <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                                <h6 class="card-title">Préstamos Vencidos</h6>
+                                <p class="card-text">Controla devoluciones pendientes fuera de plazo</p>
+                                <a href="{{ url_for('prestamos.prestamos_vencidos') }}" class="btn btn-sm btn-outline-warning">Ver Vencidos</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-success">
+                            <div class="card-body text-center">
+                                <i class="fas fa-clock fa-2x text-success mb-2"></i>
+                                <h6 class="card-title">Préstamos Activos</h6>
+                                <p class="card-text">Revisa todos los préstamos actualmente vigentes</p>
+                                <a href="{{ url_for('prestamos.prestamos_activos') }}" class="btn btn-sm btn-outline-success">Ver Activos</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-3">
+                    <div class="col-12 text-center">
+                        <a href="{{ url_for('prestamos.reportes') }}" class="btn btn-lg btn-dark">
+                            <i class="fas fa-chart-line"></i> Ver Todos los Reportes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
